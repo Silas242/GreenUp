@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenUp — Community Sustainability Challenges</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.24.0/dist/tabler-icons.min.css" />
+
+  <style>
+    /* =========================================================
+       Theme — dark mode
+       ========================================================= */
+    :root {
+      --bg-page: #141413;
+      --bg-card: #1F1F1E;
+      --bg-surface: #2A2A28;
+      --bg-elevated: #33332F;
+
+      --text-primary: #F5F4EE;
+      --text-secondary: #A8A6A0;
+      --text-tertiary: #6F6E69;
+
+      --border-subtle: rgba(245, 244, 238, 0.08);
+      --border-default: rgba(245, 244, 238, 0.16);
+      --border-strong: rgba(245, 244, 238, 0.28);
+
+      /* Brand greens */
+      --green: #97C459;
+      --green-strong: #639922;
+      --green-text: #C0DD97;
+      --green-tint: rgba(151, 196, 89, 0.10);
+      --green-tint-strong: rgba(151, 196, 89, 0.18);
+
+      /* Difficulty palette */
+      --easy-bg: rgba(151, 196, 89, 0.12);
+      --easy-text: #C0DD97;
+      --med-bg: rgba(239, 159, 39, 0.14);
+      --med-text: #FAC775;
+      --hard-bg: rgba(226, 75, 74, 0.14);
+      --hard-text: #F09595;
+
+      --water: #85B7EB;
+      --flame: #EF9F27;
+
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+      --radius-sm: 6px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --radius-xl: 16px;
+    }
+
+    /* =========================================================
+       Reset / shell
+       ========================================================= */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+    }
+    button { font-family: var(--font); cursor: pointer; }
+    h1, h2, h3, h4 { font-weight: 500; color: var(--text-primary); margin: 0; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+
+    /* =========================================================
+       Header
+       ========================================================= */
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 42px; height: 42px;
+      background: var(--green-tint-strong);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-mark i { font-size: 24px; color: var(--green-text); }
+    .brand-name { font-size: 19px; font-weight: 500; line-height: 1.2; }
+    .brand-tag { font-size: 13px; color: var(--text-secondary); }
+
+    .top-controls { display: flex; align-items: center; gap: 8px; }
+    .level-pill {
+      display: flex; align-items: center; gap: 8px;
+      padding: 6px 14px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    .level-pill .lvl-svg { width: 18px; height: 18px; color: var(--green-text); }
+    .icon-btn {
+      width: 36px; height: 36px;
+      background: transparent;
+      border: 0.5px solid var(--border-default);
+      color: var(--text-secondary);
+      border-radius: var(--radius-md);
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.15s;
+    }
+    .icon-btn:hover { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .icon-btn i { font-size: 18px; }
+
+    /* =========================================================
+       Tabs
+       ========================================================= */
+    .tabs {
+      border-bottom: 0.5px solid var(--border-subtle);
+      margin-bottom: 28px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .tab {
+      background: transparent; border: 0;
+      padding: 14px 4px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      margin-right: 24px;
+      transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tab:hover { color: var(--text-primary); }
+    .tab.active { color: var(--text-primary); border-bottom-color: var(--green); font-weight: 500; }
+
+    .panel { display: block; }
+    .panel.hidden { display: none; }
+
+    /* =========================================================
+       Cards & generic surfaces
+       ========================================================= */
+    .card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+    }
+    .card.subtle {
+      background: var(--bg-surface);
+      border: none;
+    }
+
+    .section-label {
+      font-size: 11px; font-weight: 500;
+      color: var(--text-tertiary);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: 16px; font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    /* =========================================================
+       Stats
+       ========================================================= */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .stat {
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .stat-label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+    .stat-value { font-size: 24px; font-weight: 500; line-height: 1; }
+    .stat-value.water { color: var(--water); }
+    .stat-value.green { color: var(--green); }
+    .stat-value.flame { color: var(--flame); }
+
+    /* =========================================================
+       Progress bars
+       ========================================================= */
+    .progress-track {
+      background: var(--bg-surface);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+      transition: width 0.6s ease;
+    }
+    .progress-row {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .progress-meta { font-size: 12px; color: var(--text-tertiary); margin-top: 8px; }
+
+    /* =========================================================
+       Buttons (filter pills, mark done, primary)
+       ========================================================= */
+    .pill-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pill {
+      background: transparent;
+      border: 0.5px solid var(--border-default);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      transition: all 0.15s;
+    }
+    .pill:hover:not(.active) { background: var(--bg-surface); color: var(--text-primary); }
+    .pill.active { background: var(--green-tint-strong); color: var(--green-text); border-color: var(--green); }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-default);
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--bg-surface); border-color: var(--border-strong); }
+    .btn.primary {
+      background: var(--green-strong);
+      border-color: var(--green-strong);
+      color: white;
+      font-weight: 500;
+    }
+    .btn.primary:hover { background: var(--green); border-color: var(--green); }
+    .btn.ghost-danger {
+      color: #F09595;
+      border-color: rgba(240, 149, 149, 0.4);
+    }
+    .btn.ghost-danger:hover { background: rgba(240, 149, 149, 0.08); }
+
+    .mark-btn {
+      padding: 6px 14px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-default);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .mark-btn:hover:not(.done) { background: var(--bg-surface); color: var(--text-primary); }
+    .mark-btn.done {
+      background: var(--green-strong);
+      color: white;
+      border-color: var(--green-strong);
+      font-weight: 500;
+    }
+
+    /* =========================================================
+       Badges (pill labels)
+       ========================================================= */
+    .badge {
+      display: inline-block;
+      font-size: 11px; font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .diff-easy  { background: var(--easy-bg);  color: var(--easy-text); }
+    .diff-med   { background: var(--med-bg);   color: var(--med-text); }
+    .diff-hard  { background: var(--hard-bg);  color: var(--hard-text); }
+
+    /* =========================================================
+       Challenge cards
+       ========================================================= */
+    .challenge {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      margin-bottom: 10px;
+      transition: all 0.25s;
+    }
+    .challenge.done {
+      border-color: var(--green);
+      background: var(--green-tint);
+    }
+    .challenge-head {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 14px;
+    }
+    .challenge-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .challenge-title {
+      font-size: 15px; font-weight: 500; margin-bottom: 5px;
+    }
+    .challenge-title.crossed { text-decoration: line-through; opacity: 0.6; }
+    .challenge-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+    .challenge-impacts {
+      display: flex; gap: 14px; margin-top: 10px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+    .challenge-impacts i { font-size: 13px; vertical-align: -2px; margin-right: 4px; }
+    .challenge-aside { text-align: right; flex-shrink: 0; }
+    .challenge-points {
+      font-size: 14px; font-weight: 500; margin-bottom: 8px;
+    }
+
+    /* expanded detail panel */
+    .challenge-details {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 0.5px solid var(--border-subtle);
+      display: none;
+    }
+    .challenge.expanded .challenge-details { display: block; }
+    .detail-section { margin-bottom: 14px; }
+    .detail-section:last-child { margin-bottom: 0; }
+    .detail-h {
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    .detail-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .step-list {
+      margin: 0; padding: 0; list-style: none;
+      counter-reset: step;
+    }
+    .step-list li {
+      counter-increment: step;
+      position: relative;
+      padding: 6px 0 6px 30px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .step-list li::before {
+      content: counter(step);
+      position: absolute; left: 0; top: 6px;
+      width: 22px; height: 22px;
+      background: var(--bg-surface);
+      border-radius: 50%;
+      font-size: 11px;
+      color: var(--green-text);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500;
+    }
+    .tip-list { margin: 0; padding: 0; list-style: none; }
+    .tip-list li {
+      position: relative;
+      padding: 4px 0 4px 22px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .tip-list li::before {
+      content: "";
+      position: absolute; left: 0; top: 12px;
+      width: 5px; height: 5px;
+      background: var(--green);
+      border-radius: 50%;
+    }
+
+    .expand-btn {
+      background: transparent;
+      border: 0;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      padding: 4px 0;
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.15s;
+    }
+    .expand-btn:hover { color: var(--text-primary); }
+    .expand-btn i { transition: transform 0.2s; }
+    .challenge.expanded .expand-btn i { transform: rotate(180deg); }
+
+    /* =========================================================
+       Achievements
+       ========================================================= */
+    .achv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .achv {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 14px;
+      text-align: center;
+      transition: all 0.25s;
+    }
+    .achv.locked { opacity: 0.4; }
+    .achv.unlocked { border-color: var(--green); background: var(--green-tint); }
+    .achv-icon {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 10px;
+      font-size: 22px;
+      transition: all 0.25s;
+    }
+    .achv.unlocked .achv-icon { background: var(--green-tint-strong); color: var(--green-text); }
+    .achv-title { font-size: 13px; font-weight: 500; margin-bottom: 4px; }
+    .achv-desc { font-size: 11px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* =========================================================
+       Activity feed & timeline
+       ========================================================= */
+    .activity-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0;
+      border-bottom: 0.5px solid var(--border-subtle);
+    }
+    .activity-item:last-child { border-bottom: 0; }
+    .activity-icon {
+      width: 32px; height: 32px;
+      flex-shrink: 0;
+      background: var(--green-tint-strong);
+      color: var(--green-text);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .activity-text { flex: 1; min-width: 0; }
+    .activity-title { font-size: 13px; font-weight: 500; }
+    .activity-meta { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+    .activity-pts {
+      font-size: 12px; color: var(--green-text); font-weight: 500;
+      flex-shrink: 0;
+    }
+    .empty-state {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-tertiary);
+      font-size: 13px;
+    }
+    .empty-state i { font-size: 32px; margin-bottom: 10px; display: block; opacity: 0.5; }
+
+    /* =========================================================
+       Streak banner
+       ========================================================= */
+    .streak {
+      display: flex; align-items: center; gap: 14px;
+      padding: 14px 18px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      margin-bottom: 18px;
+    }
+    .streak-icon {
+      width: 38px; height: 38px;
+      background: rgba(239, 159, 39, 0.15);
+      color: var(--flame);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .streak-num {
+      font-size: 22px; font-weight: 500;
+      color: var(--text-primary);
+    }
+    .streak-label {
+      font-size: 12px; color: var(--text-secondary);
+    }
+
+    /* =========================================================
+       Featured / today's challenge
+       ========================================================= */
+    .featured {
+      background: linear-gradient(135deg, var(--green-tint-strong), var(--green-tint));
+      border: 0.5px solid var(--green);
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    .featured-flag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--green-text);
+      margin-bottom: 12px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .featured h3 { font-size: 18px; margin-bottom: 6px; }
+    .featured-desc { font-size: 14px; color: var(--text-secondary); margin-bottom: 14px; line-height: 1.55; }
+
+    /* =========================================================
+       Level circle (Progress tab)
+       ========================================================= */
+    .level-block {
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+    .ring-wrap { position: relative; flex-shrink: 0; }
+    .ring-wrap svg { display: block; }
+    .ring-wrap .lvl-svg-large {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px; height: 36px;
+      color: var(--green-text);
+    }
+    .level-info { flex: 1; min-width: 0; }
+    .level-name { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+    .level-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; }
+    .level-rail-labels {
+      display: flex; justify-content: space-between;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    /* =========================================================
+       Activity chart
+       ========================================================= */
+    .chart-card { padding: 20px 22px; margin-bottom: 24px; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+
+    /* =========================================================
+       Impact translations
+       ========================================================= */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .impact {
+      padding: 16px 18px;
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      display: flex; gap: 14px; align-items: flex-start;
+    }
+    .impact-icon {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .impact-icon.water { background: rgba(133, 183, 235, 0.15); color: var(--water); }
+    .impact-icon.co2   { background: var(--green-tint-strong); color: var(--green-text); }
+    .impact-num { font-size: 18px; font-weight: 500; }
+    .impact-eq { font-size: 12px; color: var(--text-secondary); line-height: 1.5; margin-top: 2px; }
+
+    /* =========================================================
+       Category mastery rows
+       ========================================================= */
+    .cat-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 10px 0;
+      border-bottom: 0.5px solid var(--border-subtle);
+    }
+    .cat-row:last-child { border-bottom: 0; }
+    .cat-track {
+      flex: 1; height: 6px;
+      background: var(--bg-surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .cat-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+    .cat-num { font-size: 12px; color: var(--text-secondary); min-width: 36px; text-align: right; }
+
+    /* =========================================================
+       About cards
+       ========================================================= */
+    .about-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .about-card h3 { font-size: 16px; margin-bottom: 10px; }
+    .about-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin: 0 0 10px; }
+    .about-card p:last-of-type { margin-bottom: 0; }
+    .edit-hint {
+      font-size: 11px; color: var(--text-tertiary); font-style: italic;
+      margin-top: 12px;
+    }
+    .info-banner {
+      background: var(--green-tint-strong);
+      border-radius: var(--radius-md);
+      padding: 12px 16px; margin-bottom: 18px;
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 13px; color: var(--green-text); line-height: 1.55;
+    }
+    .info-banner i { font-size: 18px; flex-shrink: 0; margin-top: 2px; }
+
+    /* =========================================================
+       Toast
+       ========================================================= */
+    .toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--bg-elevated);
+      border: 0.5px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 12px 16px;
+      display: flex; align-items: center; gap: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      max-width: calc(100vw - 40px);
+      z-index: 100;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+    .toast-icon {
+      width: 32px; height: 32px;
+      background: var(--green-tint-strong);
+      color: var(--green-text);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .toast-title { font-size: 13px; font-weight: 500; color: var(--green-text); }
+    .toast-desc { font-size: 12px; color: var(--text-secondary); margin-top: 1px; }
+
+    /* =========================================================
+       Modals (settings, onboarding)
+       ========================================================= */
+    .modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-backdrop.show { opacity: 1; pointer-events: auto; }
+    .modal {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border-default);
+      border-radius: var(--radius-xl);
+      width: 100%;
+      max-width: 460px;
+      padding: 28px 28px 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 18px; margin-bottom: 4px; }
+    .modal-sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 20px; }
+    .form-row { margin-bottom: 16px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+    .input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-default);
+      background: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: var(--font);
+      transition: border-color 0.15s;
+    }
+    .input:focus {
+      outline: 0;
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px var(--green-tint);
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 22px;
+    }
+    .modal-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      padding-top: 18px;
+      margin-top: 18px;
+      border-top: 0.5px solid var(--border-subtle);
+    }
+
+    .footer {
+      margin-top: 56px;
+      padding-top: 24px;
+      border-top: 0.5px solid var(--border-subtle);
+      font-size: 12px;
+      color: var(--text-tertiary);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<main class="page" id="app">
+
+  <h2 class="sr-only">GreenUp — local sustainability challenge web app with home dashboard, challenge browser, progress tracker, and editable about section</h2>
+
+  <!-- ============== HEADER ============== -->
+  <header class="top">
+    <div class="brand">
+      <div class="brand-mark"><i class="ti ti-leaf" aria-hidden="true"></i></div>
+      <div>
+        <div class="brand-name">GreenUp</div>
+        <div class="brand-tag">Community Sustainability Challenges</div>
+      </div>
+    </div>
+    <div class="top-controls">
+      <div class="level-pill">
+        <span id="level-pill-icon" class="lvl-svg" aria-hidden="true"></span>
+        <div>
+          <span style="color: var(--text-tertiary);">Level <span id="level-num">1</span> ·</span>
+          <span style="font-weight: 500;" id="level-name">Seedling</span>
+        </div>
+      </div>
+      <button class="icon-btn" onclick="openSettings()" aria-label="Open settings">
+        <i class="ti ti-settings" aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============== TABS ============== -->
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="home" onclick="switchTab('home',this)">Home</button>
+    <button class="tab" data-tab="challenges" onclick="switchTab('challenges',this)">Challenges</button>
+    <button class="tab" data-tab="progress" onclick="switchTab('progress',this)">Progress</button>
+    <button class="tab" data-tab="about" onclick="switchTab('about',this)">About</button>
+  </nav>
+
+  <!-- ============== HOME ============== -->
+  <section class="panel" data-panel="home">
+    <h2 class="section-title" id="home-greeting" style="font-size: 20px; margin-bottom: 18px;">Welcome back</h2>
+
+    <div class="streak" id="streak-banner">
+      <div class="streak-icon"><i class="ti ti-flame" aria-hidden="true"></i></div>
+      <div style="flex: 1;">
+        <div class="streak-num" id="streak-num">0 day streak</div>
+        <div class="streak-label" id="streak-label">Complete a challenge today to start</div>
+      </div>
+    </div>
+
+    <div class="section-label">Today's challenge</div>
+    <div class="featured" id="featured-card">
+      <div class="featured-flag">
+        <i class="ti ti-sparkles" aria-hidden="true"></i> Featured today
+      </div>
+      <div id="featured-body"></div>
+    </div>
+
+    <div class="section-label">This month</div>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-label">Community pts</div>
+        <div class="stat-value" id="stat-pts">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-done">0/22</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Liters saved</div>
+        <div class="stat-value water" id="stat-water">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">kg CO₂ cut</div>
+        <div class="stat-value green" id="stat-co2">0</div>
+      </div>
+    </div>
+
+    <div class="card subtle" style="padding: 16px 18px; margin-bottom: 22px;">
+      <div class="progress-row">
+        <span style="font-size: 13px; color: var(--text-secondary);">Monthly goal</span>
+        <span style="font-size: 13px; font-weight: 500;" id="goal-pts">0 / 1000 pts</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width: 0%;"></div></div>
+      <div class="progress-meta" id="encourage">Pick your first challenge to get started.</div>
+    </div>
+
+    <div class="section-label">Recent activity</div>
+    <div class="card" id="activity-feed" style="padding: 4px 18px;">
+      <div class="empty-state">
+        <i class="ti ti-clock-2" aria-hidden="true"></i>
+        Your completed challenges will appear here.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CHALLENGES ============== -->
+  <section class="panel hidden" data-panel="challenges">
+    <div class="section-label">Filter by category</div>
+    <div class="pill-row" style="margin-bottom: 14px;">
+      <button class="pill active" data-fcat="all" onclick="setCatFilter('all',this)">All</button>
+      <button class="pill" data-fcat="water" onclick="setCatFilter('water',this)">Water</button>
+      <button class="pill" data-fcat="biodiversity" onclick="setCatFilter('biodiversity',this)">Biodiversity</button>
+      <button class="pill" data-fcat="waste" onclick="setCatFilter('waste',this)">Waste</button>
+      <button class="pill" data-fcat="air" onclick="setCatFilter('air',this)">Air</button>
+      <button class="pill" data-fcat="food" onclick="setCatFilter('food',this)">Food</button>
+    </div>
+
+    <div class="section-label">Filter by difficulty</div>
+    <div class="pill-row" style="margin-bottom: 22px;">
+      <button class="pill active" data-fdiff="all" onclick="setDiffFilter('all',this)">Any</button>
+      <button class="pill" data-fdiff="easy" onclick="setDiffFilter('easy',this)">Easy</button>
+      <button class="pill" data-fdiff="medium" onclick="setDiffFilter('medium',this)">Medium</button>
+      <button class="pill" data-fdiff="hard" onclick="setDiffFilter('hard',this)">Hard</button>
+    </div>
+
+    <div id="challenge-list"></div>
+  </section>
+
+  <!-- ============== PROGRESS ============== -->
+  <section class="panel hidden" data-panel="progress">
+    <div class="level-block">
+      <div class="ring-wrap">
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="42" fill="none" stroke="var(--bg-elevated)" stroke-width="6"/>
+          <circle id="ring-progress" cx="48" cy="48" r="42" fill="none" stroke="var(--green)" stroke-width="6"
+                  stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89"
+                  transform="rotate(-90 48 48)" style="transition: stroke-dashoffset 0.6s ease;"/>
+        </svg>
+        <div id="ring-icon" class="lvl-svg-large" aria-hidden="true"></div>
+      </div>
+      <div class="level-info">
+        <div class="level-name" id="ring-level-name">Seedling</div>
+        <div class="level-desc" id="ring-level-desc">100 pts to Sprout</div>
+        <div class="progress-track" style="height: 6px;">
+          <div class="progress-fill" id="ring-rail" style="width: 0%;"></div>
+        </div>
+        <div class="level-rail-labels">
+          <span>Seedling</span><span>Sprout</span><span>Sapling</span><span>Young tree</span><span>Forest guardian</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Real-world impact</div>
+    <div class="impact-grid">
+      <div class="impact">
+        <div class="impact-icon water"><i class="ti ti-droplet" aria-hidden="true"></i></div>
+        <div>
+          <div class="impact-num"><span id="impact-water">0</span> liters</div>
+          <div class="impact-eq" id="impact-water-eq">of water saved this month</div>
+        </div>
+      </div>
+      <div class="impact">
+        <div class="impact-icon co2"><i class="ti ti-cloud" aria-hidden="true"></i></div>
+        <div>
+          <div class="impact-num"><span id="impact-co2">0</span> kg CO₂</div>
+          <div class="impact-eq" id="impact-co2-eq">prevented from entering the atmosphere</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Last 7 days</div>
+    <div class="card chart-card">
+      <div id="chart-host"></div>
+    </div>
+
+    <div class="section-label">
+      Badges
+      <span style="text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text-tertiary);">
+        · <span id="badge-count">0</span> of <span id="badge-total">15</span> unlocked
+      </span>
+    </div>
+    <div id="achv-grid" class="achv-grid" style="margin-bottom: 26px;"></div>
+
+    <div class="section-label">Category mastery</div>
+    <div class="card" id="cat-mastery" style="padding: 6px 22px;"></div>
+  </section>
+
+  <!-- ============== ABOUT ============== -->
+  <section class="panel hidden" data-panel="about">
+
+
+    <div class="about-card">
+      <h3>Our mission</h3>
+      <p>GreenUp connects Xenia residents through small, science-backed actions that add up to real environmental change. By turning sustainability into a community challenge, we make caring for the planet feel approachable, social, and rewarding.</p>
+      
+    </div>
+
+    <div class="about-card">
+      <h3>How GreenUp works</h3>
+      <p>Each month, the community works toward a shared goal of community points. You earn points by completing challenges across five environmental categories: water, biodiversity, waste, air, and food. As you complete challenges, you unlock badges, level up from Seedling to Forest Guardian, and watch your real-world impact grow in liters of water saved and kilograms of CO₂ cut.</p>
+     
+    </div>
+
+    <div class="about-card">
+      <h3>The science behind it</h3>
+      <p>Every challenge is grounded in a life science concept your class is studying: water cycles, food webs, decomposition, the carbon cycle, biodiversity, and ecosystem health. The point values reflect the relative environmental impact of each action, and the impact metrics use simplified estimates from EPA and NOAA data.</p>
+      
+    </div>
+
+    <div class="about-card">
+      <h3>About the creator</h3>
+      <p>GreenUp was built by Silas Hemann, an 11th Grader, with help from Delmer Hall, a 10th grader, at the Community STE(A)M Academy in Xenia, Ohio as part of an entrepreneurship and life science project. The goal: design a tool that makes environmental action visible, social, and motivating for young people in our community.</p>
+      
+    </div>
+
+    <div class="about-card">
+      <h3>Get involved</h3>
+      <p>Want to bring GreenUp to your school, scout troop, or neighborhood group? Reach out at silas.hemann@communitysteam.com and we'll share the challenge list and how to track points together.</p>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    GreenUp · Community Sustainability - Xenia, Ohio
+  </footer>
+</main>
+
+<!-- ============== TOAST ============== -->
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <div class="toast-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div>
+  <div>
+    <div class="toast-title" id="toast-title">Badge unlocked</div>
+    <div class="toast-desc" id="toast-desc"></div>
+  </div>
+</div>
+
+<!-- ============== ONBOARDING MODAL ============== -->
+<div class="modal-backdrop" id="onboarding-modal">
+  <div class="modal">
+    <h2>Welcome to GreenUp</h2>
+    <p class="modal-sub">A few quick details and you're ready to start earning community points.</p>
+    <div class="form-row">
+      <label class="form-label" for="ob-name">Your name</label>
+      <input class="input" id="ob-name" type="text" placeholder="e.g. Alex" autocomplete="off"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="ob-goal">Monthly point goal</label>
+      <input class="input" id="ob-goal" type="number" min="100" max="5000" step="50" value="1000"/>
+    </div>
+    <div class="modal-actions">
+      <button class="btn primary" onclick="completeOnboarding()">Get started</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============== SETTINGS MODAL ============== -->
+<div class="modal-backdrop" id="settings-modal">
+  <div class="modal">
+    <h2>Settings</h2>
+    <p class="modal-sub">Update your profile or start over.</p>
+    <div class="form-row">
+      <label class="form-label" for="set-name">Name</label>
+      <input class="input" id="set-name" type="text"/>
+    </div>
+    <div class="form-row">
+      <label class="form-label" for="set-goal">Monthly point goal</label>
+      <input class="input" id="set-goal" type="number" min="100" max="5000" step="50"/>
+    </div>
+    <div class="modal-meta" id="set-meta">Member since —</div>
+    <div class="modal-actions" style="justify-content: space-between;">
+      <button class="btn ghost-danger" onclick="confirmReset()">Reset all data</button>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn" onclick="closeSettings()">Cancel</button>
+        <button class="btn primary" onclick="saveSettings()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Constants & data
+   ========================================================= */
+const STORAGE_KEY = 'greenup-state-v1';
+
+const cats = {
+  water:        { bg: '#102439', text: '#B5D4F4', label: 'Water', icon: 'ti-droplet' },
+  biodiversity: { bg: '#1F2D11', text: '#C0DD97', label: 'Biodiversity', icon: 'ti-leaf' },
+  waste:        { bg: '#2D1A03', text: '#FAC775', label: 'Waste', icon: 'ti-recycle' },
+  air:          { bg: '#08251E', text: '#9FE1CB', label: 'Air', icon: 'ti-wind' },
+  food:         { bg: '#2A0F08', text: '#F5C4B3', label: 'Food', icon: 'ti-salad' }
+};
+
+const diffMap = {
+  easy:   { label: 'Easy',   class: 'diff-easy' },
+  medium: { label: 'Medium', class: 'diff-med'  },
+  hard:   { label: 'Hard',   class: 'diff-hard' }
+};
+
+const challenges = [
+  { id: 1, title: 'Plastic-free week', cat: 'waste', difficulty: 'hard', pts: 85, water: 0, co2: 1.2,
+    short: 'Avoid single-use plastics for 7 days to protect local waterways from microplastic pollution.',
+    detail: 'Single-use plastics are one of the largest sources of pollution in the Great Miami River watershed. A week of mindful refusal builds habits that stick.',
+    steps: [
+      'Bring a reusable water bottle and coffee cup everywhere.',
+      'Refuse plastic bags — keep cloth totes in your car or backpack.',
+      'Skip plastic straws and utensils when ordering takeout.'
+    ],
+    tips: ['Keep a "ditch kit" by the door so you never forget your reusables.', 'Track every plastic item you almost used to spot patterns.'],
+    science: 'Plastics break down into microplastics that enter the food web and accumulate in fish, birds, and eventually people. Reducing single-use plastic at the source is far more effective than trying to clean it up later.' },
+
+  { id: 2, title: 'Plant a native species', cat: 'biodiversity', difficulty: 'hard', pts: 100, water: 0, co2: 0.5,
+    short: 'Plant one native Ohio species to support local pollinators and strengthen the food web.',
+    detail: 'Native plants evolved alongside local wildlife, providing the right nectar, seeds, and habitat structure that imported ornamentals can\'t match.',
+    steps: [
+      'Pick a native: butterfly milkweed, purple coneflower, or wild bergamot are easy starters in Ohio.',
+      'Choose a sunny spot and dig a hole twice as wide as the root ball.',
+      'Water deeply once a week for the first month while it establishes.'
+    ],
+    tips: ['Buy from a native plant nursery — big-box stores often sell cultivars treated with neonicotinoids.', 'Group three or more of the same species together to attract more pollinators.'],
+    science: 'A single native oak supports 500+ species of caterpillars, which are a primary food source for nesting songbirds. Non-native trees support a small fraction of that. Native plants are the foundation of local food webs.' },
+
+  { id: 3, title: '5-minute showers for a week', cat: 'water', difficulty: 'easy', pts: 50, water: 350, co2: 0.8,
+    short: 'Cut shower time daily for a week, reducing water use and household energy consumption.',
+    detail: 'A standard showerhead uses about 2.5 gallons per minute. Trimming shower length is one of the highest-leverage water savings at home.',
+    steps: [
+      'Set a 5-minute timer or play a short song as a length cue.',
+      'Turn off the water while lathering or shampooing.',
+      'Track each day on a simple chart on your bathroom mirror.'
+    ],
+    tips: ['Install a low-flow showerhead for compounding savings.', 'Cooler showers also cut water-heating energy by up to 25%.'],
+    science: 'Hot water heating accounts for around 18% of home energy use. Saving water saves both the water itself and the natural gas or electricity used to heat it.' },
+
+  { id: 4, title: 'Compost food scraps', cat: 'food', difficulty: 'medium', pts: 75, water: 0, co2: 2.1,
+    short: 'Compost kitchen scraps for 2 weeks to return nutrients to soil and reduce landfill methane.',
+    detail: 'Food waste in landfills releases methane, a greenhouse gas 25× more potent than CO₂. Composting turns the same scraps into a soil amendment.',
+    steps: [
+      'Set up a kitchen counter bin for fruit, vegetable, and coffee scraps.',
+      'Empty into a backyard bin or community drop-off twice a week.',
+      'Keep a 3:1 ratio of "browns" (leaves, paper) to "greens" (food).'
+    ],
+    tips: ['Avoid meat, dairy, and oils — they attract pests in home setups.', 'Frozen scraps in a bag work well if you\'re composting weekly, not daily.'],
+    science: 'Decomposition in oxygen-rich compost piles produces CO₂ instead of methane. The same banana peel emits roughly 25× less greenhouse gas in compost than in a landfill.' },
+
+  { id: 5, title: 'Walk or bike 5 trips', cat: 'air', difficulty: 'medium', pts: 65, water: 0, co2: 3.5,
+    short: 'Replace 5 car trips with walking or biking to cut direct carbon emissions in your community.',
+    detail: 'Roughly 60% of car trips are under 6 miles — many easily replaced by walking or biking with a small mindset shift.',
+    steps: [
+      'List 5 short trips you\'d normally drive (school, friends, store).',
+      'Plan the timing — walking is slower, build it into your schedule.',
+      'Track each replaced trip and the rough distance saved.'
+    ],
+    tips: ['A used bike from Craigslist or a bike co-op pays itself off in months.', 'Combine trips — one walk to drop off mail and grab milk beats two drives.'],
+    science: 'A typical car emits about 0.4 kg of CO₂ per mile. Five 2-mile round trips replaced equals roughly 4 kg of CO₂ saved — the same as growing one tree for two months.' },
+
+  { id: 6, title: 'Document 5 local species', cat: 'biodiversity', difficulty: 'easy', pts: 40, water: 0, co2: 0,
+    short: 'Photograph and identify 5 local plants or animals using iNaturalist to build biodiversity data.',
+    detail: 'iNaturalist observations contribute to real research used by scientists to track species ranges and climate-driven change.',
+    steps: [
+      'Download the free iNaturalist app and create an account.',
+      'Walk a local park, yard, or schoolyard with your phone.',
+      'Photograph and submit 5 observations — the app suggests IDs.'
+    ],
+    tips: ['Get close to insects and flowers — clear photos help identification.', 'Try the same spot in different seasons to see what shifts.'],
+    science: 'Citizen science platforms like iNaturalist have logged over 200 million observations. They\'ve been used in thousands of peer-reviewed studies tracking phenology, range shifts, and invasive species.' },
+
+  { id: 7, title: 'Test local water quality', cat: 'water', difficulty: 'hard', pts: 90, water: 0, co2: 0,
+    short: 'Use a basic kit to test pH and turbidity of a local water source and record your results.',
+    detail: 'Local stream and pond chemistry tells the story of nearby land use — runoff, fertilizer, road salt all leave a signature.',
+    steps: [
+      'Buy a basic water test kit (pH strips and a turbidity tube cost under $20).',
+      'Pick a nearby stream, pond, or rain garden.',
+      'Test pH and clarity, photograph the site, and log the date.'
+    ],
+    tips: ['Test the same spot after a rainstorm — runoff dramatically changes readings.', 'Share results with a local watershed group like Little Miami Watershed Network.'],
+    science: 'Healthy freshwater pH typically ranges 6.5–8.5. Turbidity (cloudiness) indicates suspended particles, which block sunlight and smother fish eggs. Both are foundational indicators of stream health.' },
+
+  { id: 8, title: 'Plant-based meals for 5 days', cat: 'food', difficulty: 'hard', pts: 90, water: 1200, co2: 4.2,
+    short: 'Replace meat with plant-based proteins for 5 days to reduce agricultural greenhouse emissions.',
+    detail: 'Animal agriculture is responsible for roughly 14% of global greenhouse gases. Even a few plant-based days a week make a measurable difference.',
+    steps: [
+      'Plan 5 plant-based dinners using beans, lentils, tofu, or tempeh.',
+      'Shop with a list to avoid impulse meat purchases.',
+      'Keep a one-line journal on each day — what you ate, what you noticed.'
+    ],
+    tips: ['Lentil soup, bean tacos, and pasta with white beans are fast wins.', 'You don\'t have to be perfect — partial swaps still count.'],
+    science: 'Producing 1 kg of beef emits about 60 kg of CO₂ equivalent and uses 15,000 liters of water. Producing 1 kg of lentils emits 0.9 kg CO₂ and uses around 1,250 liters.' },
+
+  { id: 9, title: 'Neighborhood litter pickup', cat: 'waste', difficulty: 'medium', pts: 65, water: 0, co2: 0,
+    short: 'Spend 1 hour cleaning up litter in your neighborhood to protect local soil and wildlife.',
+    detail: 'Roadside trash often ends up in waterways during storms. An hour of pickup keeps it out of the food chain.',
+    steps: [
+      'Grab a bucket, gloves, and a trash grabber if you have one.',
+      'Walk a route — sidewalks, parks, or near storm drains.',
+      'Sort recyclables from trash before disposing.'
+    ],
+    tips: ['Bring a friend — it\'s faster and more fun.', 'Take a "before" and "after" photo for your project portfolio.'],
+    science: 'About 80% of marine debris originates on land. Storm drains funnel litter from inland streets all the way to rivers, lakes, and eventually oceans.' },
+
+  { id: 10, title: 'Track your carbon footprint', cat: 'air', difficulty: 'easy', pts: 45, water: 0, co2: 0,
+    short: 'Use an online calculator to measure and log your weekly carbon footprint as a baseline.',
+    detail: 'You can\'t shrink what you don\'t measure. A baseline footprint shows where your real impact comes from.',
+    steps: [
+      'Use a calculator like the EPA Household Carbon Calculator.',
+      'Enter typical weekly transportation, food, and energy use.',
+      'Save your number — you\'ll compare it again next month.'
+    ],
+    tips: ['Be honest, not optimistic — this is for you, not anyone else.', 'Notice which category dominates yours; that\'s your highest-leverage area.'],
+    science: 'The average American footprint is about 16 metric tons CO₂/year — roughly 4× the global average. Transportation, home energy, and food are typically the three biggest slices.' },
+
+  { id: 11, title: 'Fix a leaky faucet', cat: 'water', difficulty: 'easy', pts: 35, water: 200, co2: 0.3,
+    short: 'Repair a dripping faucet to stop wasting clean water 24 hours a day.',
+    detail: 'A faucet that drips once per second wastes more than 3,000 gallons of water per year — water already treated and pumped to your house.',
+    steps: [
+      'Identify the leaky faucet and shut off its water supply.',
+      'Most leaks need only a new washer or O-ring ($1–2 at a hardware store).',
+      'Replace the part, reassemble, and test.'
+    ],
+    tips: ['YouTube has a video for every faucet brand — search by the model.', 'Check showerheads and outdoor spigots while you\'re at it.'],
+    science: 'A typical American home loses around 10,000 gallons per year to leaks. Nationwide that\'s nearly a trillion gallons of treated water — roughly the annual use of Los Angeles, Chicago, and Miami combined.' },
+
+  { id: 12, title: 'Collect rainwater for plants', cat: 'water', difficulty: 'medium', pts: 60, water: 400, co2: 0.4,
+    short: 'Set up a rain barrel to capture runoff and reduce demand on treated water.',
+    detail: 'A single inch of rain on a 1,000-square-foot roof produces about 600 gallons of runoff. Capturing even a fraction reduces stormwater pollution and saves treated water for indoor use.',
+    steps: [
+      'Buy or build a 50–60 gallon rain barrel with a screen and overflow.',
+      'Position it under a downspout on a stable, level base.',
+      'Use the collected water for gardens, lawns, and outdoor cleaning.'
+    ],
+    tips: ['Cover the top with mesh to keep out mosquitoes.', 'Use a soaker hose for slow, deep watering of garden beds.'],
+    science: 'Stormwater is one of the largest sources of pollution to urban streams — it picks up oil, pesticides, and trash on its way to storm drains. Capturing it at the source helps protect waterways downstream.' },
+
+  { id: 13, title: 'Build a backyard bird feeder', cat: 'biodiversity', difficulty: 'medium', pts: 60, water: 0, co2: 0,
+    short: 'Install a feeder to support local songbirds, especially during winter food shortages.',
+    detail: 'Songbird populations in North America have declined by nearly 30% since 1970. Backyard feeding stations provide reliable supplemental food, especially in cold months.',
+    steps: [
+      'Pick or build a feeder type — tube, hopper, or platform.',
+      'Place it 10+ feet from windows and within 3 feet (or 30+ feet) — the dangerous middle distance causes most window strikes.',
+      'Use black-oil sunflower seed; it appeals to the widest range of birds.'
+    ],
+    tips: ['Clean feeders monthly with a 10% bleach solution to prevent disease.', 'Add a heated bird bath in winter — water is even rarer than food.'],
+    science: 'Window collisions kill an estimated 1 billion birds in the US every year. Feeder placement is one of the simplest interventions to reduce that number at home.' },
+
+  { id: 14, title: 'Plant a pollinator garden patch', cat: 'biodiversity', difficulty: 'hard', pts: 95, water: 0, co2: 0.6,
+    short: 'Convert at least 25 square feet of lawn into native flowers for bees and butterflies.',
+    detail: 'Pollinators are responsible for about one in three bites of food. Lawns are biological deserts; even small native patches measurably support pollinator survival.',
+    steps: [
+      'Pick a sunny spot and remove sod or smother grass with cardboard.',
+      'Plant a mix of 3–5 native flower species that bloom across spring, summer, and fall.',
+      'Water through the first season, then let nature take over.'
+    ],
+    tips: ['Skip pesticides entirely — they undo the benefit immediately.', 'Leave seed heads up over winter as food for finches and other birds.'],
+    science: 'Native bees alone pollinate $3 billion worth of US crops annually. Monarch butterfly populations have dropped over 80% in two decades, largely due to milkweed loss along their migration corridor.' },
+
+  { id: 15, title: 'Remove an invasive plant', cat: 'biodiversity', difficulty: 'medium', pts: 70, water: 0, co2: 0.3,
+    short: 'Identify and remove an invasive species like garlic mustard or honeysuckle from a yard or park.',
+    detail: 'Invasive plants out-compete natives, often supporting almost no native insects or birds. Removing even one helps native species reclaim ground.',
+    steps: [
+      'Identify a target — garlic mustard, bush honeysuckle, and Japanese stiltgrass are common in Ohio.',
+      'Pull plants by the root before they go to seed.',
+      'Bag and trash the material — never compost invasive seed heads.'
+    ],
+    tips: ['Wear gloves and long sleeves; some invasives cause skin irritation.', 'Get permission before removing plants from public land.'],
+    science: 'Bush honeysuckle, an Asian shrub, has taken over much of southwestern Ohio\'s forest understory. It leafs out earlier than natives, shading them out, and offers berries with so little fat that migrating birds eating them often arrive at their destinations underweight.' },
+
+  { id: 16, title: 'Repair instead of replace', cat: 'waste', difficulty: 'easy', pts: 40, water: 0, co2: 1.5,
+    short: 'Mend a piece of clothing, fix an appliance, or repair a household item instead of buying new.',
+    detail: 'Manufacturing a new product carries an enormous "embodied carbon" cost — the mining, processing, shipping, and packaging that happen before you ever bring it home.',
+    steps: [
+      'Pick something broken: a button-missing shirt, a wobbly chair, a glitchy device.',
+      'Search YouTube or iFixit for a repair guide.',
+      'Buy the smallest replacement part needed; fix it.'
+    ],
+    tips: ['Local Repair Cafés (free events) often help with repairs you can\'t do alone.', 'A basic sewing kit and a multi-bit screwdriver cover most household repairs.'],
+    science: 'Roughly 80% of a product\'s lifetime emissions come from manufacturing, not use. Doubling the lifespan of an item nearly halves its environmental footprint.' },
+
+  { id: 17, title: 'Set up a home recycling station', cat: 'waste', difficulty: 'easy', pts: 30, water: 0, co2: 0.5,
+    short: 'Organize a clear sorting setup so recyclables actually get recycled.',
+    detail: 'Recycling rates drop fast when sorting is inconvenient. A clear, labeled station at point-of-use captures far more material.',
+    steps: [
+      'Add a labeled bin for paper, plastic/metal, and glass next to your trash.',
+      'Tape a printed list of what your local hauler accepts to the wall above it.',
+      'Rinse containers — contaminated loads often get sent to landfills wholesale.'
+    ],
+    tips: ['Black plastic and pizza boxes are usually NOT recyclable — check first.', 'Use a separate small box for batteries, light bulbs, and e-waste.'],
+    science: 'About 25% of US recyclables are contaminated, which can cause entire loads to be diverted to landfills. Better sorting at home is more impactful than buying recycled-content products.' },
+
+  { id: 18, title: 'Carpool for a week', cat: 'air', difficulty: 'medium', pts: 55, water: 0, co2: 4.5,
+    short: 'Share rides with friends, family, or coworkers for a full week to slash transportation emissions.',
+    detail: 'A car carrying four people emits roughly the same total CO₂ as one carrying one — but each person\'s share drops by 75%.',
+    steps: [
+      'Identify trips you take regularly: school, work, sports, errands.',
+      'Find one or two people on a similar route.',
+      'Coordinate a schedule and stick with it for the week.'
+    ],
+    tips: ['Group texts make scheduling painless.', 'Apps like Waze Carpool match commuters near you.'],
+    science: 'Personal vehicles account for about 17% of US greenhouse gas emissions. Carpooling is the single fastest way to cut that without changing infrastructure.' },
+
+  { id: 19, title: 'Plant a tree', cat: 'air', difficulty: 'hard', pts: 110, water: 0, co2: 5.5,
+    short: 'Plant a tree native to your region — a long-term carbon investment.',
+    detail: 'A mature tree absorbs about 22 kg of CO₂ per year and offers shade, habitat, and stormwater absorption for decades.',
+    steps: [
+      'Choose a native species suited to your soil and sun: oak, maple, redbud, or serviceberry.',
+      'Dig a hole twice as wide as the root ball, but no deeper than the ball itself.',
+      'Water deeply once a week for the first two summers.'
+    ],
+    tips: ['Plant in fall or early spring when temperatures are mild.', 'Many municipalities offer free or subsidized native trees — check your city forestry department.'],
+    science: 'Trees in cities also reduce summer cooling costs by 20–50% in shaded buildings. Their stormwater absorption alone saves US municipalities billions in infrastructure costs.' },
+
+  { id: 20, title: 'Start a windowsill herb garden', cat: 'food', difficulty: 'medium', pts: 55, water: 0, co2: 1.0,
+    short: 'Grow basil, parsley, or mint at home to replace store-bought herbs that travel hundreds of miles.',
+    detail: 'Fresh herbs are some of the highest-emission produce because they\'re flown in and packaged in plastic clamshells. A windowsill version eliminates both.',
+    steps: [
+      'Pick a sunny window — south or west exposure works best.',
+      'Plant 3 herbs: basil, parsley, and mint cover most cuisines.',
+      'Water when the top inch of soil is dry.'
+    ],
+    tips: ['Pinch off flower buds to keep the plants producing leaves.', 'Cut from the top down — never strip a stem completely.'],
+    science: 'Fresh herbs have one of the highest carbon footprints per kilogram of any produce because of refrigerated air freight and short shelf life. Home-grown removes nearly all of it.' },
+
+  { id: 21, title: 'Reduce food waste week', cat: 'food', difficulty: 'easy', pts: 50, water: 0, co2: 2.5,
+    short: 'Plan meals and use up leftovers to send zero food to the trash for one week.',
+    detail: 'The average US household throws away 30% of the food it buys. Even small reductions cut both grocery bills and methane emissions.',
+    steps: [
+      'Inventory what\'s already in your fridge and pantry before shopping.',
+      'Plan meals around what needs to be used first.',
+      'Save leftovers in clear containers at eye level so you actually eat them.'
+    ],
+    tips: ['Freeze bread, soft fruit, and cooked grains before they go bad.', 'Make a "use it up" stir-fry or soup once a week.'],
+    science: 'If global food waste were a country, it would be the third-largest source of greenhouse gas emissions, behind only the US and China.' },
+
+  { id: 22, title: 'Reduce lawn watering', cat: 'water', difficulty: 'medium', pts: 65, water: 800, co2: 0.6,
+    short: 'Cut lawn watering to once a week — deeply — to save water and grow stronger grass.',
+    detail: 'Most lawns are dramatically over-watered. Less frequent, deeper watering grows deeper roots, making grass more drought-resistant.',
+    steps: [
+      'Water once a week, early morning, for 30–45 minutes in one spot.',
+      'Place a tuna can on the lawn to measure — aim for 1 inch of water.',
+      'Skip watering entirely after any rainfall.'
+    ],
+    tips: ['Let your lawn go dormant in summer — brown grass is just sleeping.', 'Mow taller (3+ inches) — long blades shade the soil and reduce evaporation.'],
+    science: 'Outdoor watering accounts for about 30% of US household water use, and 50% of that is wasted to evaporation, runoff, or wind. Deeper, less frequent watering can cut consumption nearly in half without harming the lawn.' }
+];
+
+const levels = [
+  { min: 0,   name: 'Seedling',        idx: 0 },
+  { min: 100, name: 'Sprout',          idx: 1 },
+  { min: 250, name: 'Sapling',         idx: 2 },
+  { min: 500, name: 'Young tree',      idx: 3 },
+  { min: 800, name: 'Forest guardian', idx: 4 }
+];
+
+// Inline SVG plant icons (so all 5 levels render reliably regardless of icon font)
+const levelSvgs = [
+  // Seedling: ground + tiny stem + 1 leaf
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M5 21h14"/><path d="M12 21v-7"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z"/></svg>',
+  // Sprout: ground + taller stem + 2 leaves
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M5 21h14"/><path d="M12 21v-9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg>',
+  // Sapling: stem + 3 leaves staggered
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M5 21h14"/><path d="M12 21v-12"/><path d="M12 14c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M12 8c-2 0-4-1.5-4-4 2 0 4 1.5 4 4z"/></svg>',
+  // Young tree: trunk + leafy canopy
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M5 21h14"/><path d="M12 21v-7"/><path d="M12 14c-4 0-7-2-7-6 0-2 2-4 4-3 0-2 2-3 3-1 1-2 3-1 3 1 2-1 4 1 4 3 0 4-3 6-7 6z"/></svg>',
+  // Forest guardian: thick trunk + full canopy with center detail
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="100%" height="100%"><path d="M3 21h18"/><path d="M10 21v-7"/><path d="M14 21v-7"/><path d="M12 14c-5 0-8-3-8-7 0-2 2-4 4-3 0-3 3-4 4-1 1-3 4-2 4 1 2-1 4 1 4 3 0 4-3 7-8 7z"/><path d="M12 14V8"/></svg>'
+];
+
+const achievements = [
+  { id: 'first_step',     title: 'First step',      desc: 'Complete your first challenge',          icon: 'ti-flag',           prog: c => Math.min(1, c.doneCount / 1) },
+  { id: 'water_warrior',  title: 'Water warrior',   desc: 'Complete 3 water challenges',            icon: 'ti-droplet',        prog: c => Math.min(1, (c.byCat.water || 0) / 3) },
+  { id: 'habitat_hero',   title: 'Habitat hero',    desc: 'Complete 3 biodiversity challenges',     icon: 'ti-leaf',           prog: c => Math.min(1, (c.byCat.biodiversity || 0) / 3) },
+  { id: 'zero_waster',    title: 'Zero waster',     desc: 'Complete 3 waste challenges',            icon: 'ti-recycle',        prog: c => Math.min(1, (c.byCat.waste || 0) / 3) },
+  { id: 'clean_air',      title: 'Clean air crew',  desc: 'Complete 3 air challenges',              icon: 'ti-wind',           prog: c => Math.min(1, (c.byCat.air || 0) / 3) },
+  { id: 'plant_power',    title: 'Plant power',     desc: 'Complete 3 food challenges',             icon: 'ti-salad',          prog: c => Math.min(1, (c.byCat.food || 0) / 3) },
+  { id: 'easy_starter',   title: 'Easy starter',    desc: 'Complete 3 easy challenges',             icon: 'ti-star',           prog: c => Math.min(1, (c.byDiff.easy || 0) / 3) },
+  { id: 'going_pro',      title: 'Going pro',       desc: 'Complete 3 medium challenges',           icon: 'ti-bolt',           prog: c => Math.min(1, (c.byDiff.medium || 0) / 3) },
+  { id: 'tough_customer', title: 'Tough customer',  desc: 'Complete 3 hard challenges',             icon: 'ti-flame',          prog: c => Math.min(1, (c.byDiff.hard || 0) / 3) },
+  { id: 'all_rounder',    title: 'All-rounder',     desc: 'Complete a challenge in every category', icon: 'ti-stars',          prog: c => Math.min(1, Object.values(c.byCat).filter(v => v >= 1).length / 5) },
+  { id: 'halfway_hero',   title: 'Halfway hero',    desc: 'Complete 11 challenges',                 icon: 'ti-medal',          prog: c => Math.min(1, c.doneCount / 11) },
+  { id: 'eco_champion',   title: 'Eco champion',    desc: 'Complete every challenge',               icon: 'ti-trophy',         prog: c => Math.min(1, c.doneCount / challenges.length) },
+  { id: 'goal_crusher',   title: 'Goal crusher',    desc: 'Reach the monthly community goal',       icon: 'ti-target',         prog: c => Math.min(1, c.pts / state.profile.goal) },
+  { id: 'streak_starter', title: 'Streak starter',  desc: 'Reach a 3-day streak',                   icon: 'ti-calendar-event', prog: c => Math.min(1, c.streak / 3) },
+  { id: 'dedicated',      title: 'Dedicated',       desc: 'Reach a 7-day streak',                   icon: 'ti-calendar-stats', prog: c => Math.min(1, c.streak / 7) }
+];
+
+/* =========================================================
+   State
+   ========================================================= */
+function defaultState() {
+  return {
+    profile: { name: '', goal: 1000, joinedDate: null },
+    done: {},
+    unlocked: [],
+    streak: { count: 0, lastDate: null }
+  };
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return Object.assign(defaultState(), parsed);
+  } catch (e) { return null; }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+function clearState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+}
+let state = loadState() || defaultState();
+let activeTab = 'home';
+let catFilter = 'all';
+let diffFilter = 'all';
+let expanded = new Set();
+
+/* =========================================================
+   Helpers
+   ========================================================= */
+function todayKey() { return new Date().toISOString().slice(0, 10); }
+function ymd(d) { return d.toISOString().slice(0, 10); }
+
+function relativeTime(iso) {
+  const diff = Date.now() - new Date(iso).getTime();
+  const sec = Math.floor(diff / 1000);
+  if (sec < 60) return 'just now';
+  const min = Math.floor(sec / 60);
+  if (min < 60) return min + (min === 1 ? ' minute ago' : ' minutes ago');
+  const hr = Math.floor(min / 60);
+  if (hr < 24) return hr + (hr === 1 ? ' hour ago' : ' hours ago');
+  const day = Math.floor(hr / 24);
+  if (day === 1) return 'yesterday';
+  if (day < 7) return day + ' days ago';
+  return new Date(iso).toLocaleDateString();
+}
+
+function greeting() {
+  const h = new Date().getHours();
+  if (h < 12) return 'Good morning';
+  if (h < 18) return 'Good afternoon';
+  return 'Good evening';
+}
+
+function todaysChallenge() {
+  const d = new Date();
+  const dayOfYear = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+  return challenges[dayOfYear % challenges.length];
+}
+
+function calcStats() {
+  let pts = 0, water = 0, co2 = 0;
+  const byCat = {};
+  const byDiff = {};
+  Object.keys(state.done).forEach(id => {
+    const c = challenges.find(x => x.id == id);
+    if (c) {
+      pts += c.pts; water += c.water; co2 += c.co2;
+      byCat[c.cat] = (byCat[c.cat] || 0) + 1;
+      byDiff[c.difficulty] = (byDiff[c.difficulty] || 0) + 1;
+    }
+  });
+  return { pts, water, co2, doneCount: Object.keys(state.done).length, byCat, byDiff, streak: state.streak.count };
+}
+
+function getLevel(pts) {
+  let i = 0;
+  for (let k = levels.length - 1; k >= 0; k--) if (pts >= levels[k].min) { i = k; break; }
+  return Object.assign({ next: levels[i + 1] || null }, levels[i]);
+}
+
+function levelBarPct(pts, lvl) {
+  const seg = 100 / (levels.length - 1);
+  if (!lvl.next) return 100;
+  const into = pts - lvl.min;
+  const span = lvl.next.min - lvl.min;
+  return Math.min(100, Math.round(lvl.idx * seg + (into / span) * seg));
+}
+
+function encourage(s) {
+  const goal = state.profile.goal;
+  if (s.pts >= goal) return "Monthly goal reached. You're a community champion!";
+  if (s.streak >= 7) return `${s.streak}-day streak — keep the momentum going.`;
+  if (s.pts === 0) return 'Pick your first challenge to get started.';
+  const remaining = goal - s.pts;
+  if (s.pts >= goal * 0.75) return `Almost there — only ${remaining} pts to go.`;
+  if (s.pts >= goal * 0.5)  return `Great momentum. ${remaining} pts left this month.`;
+  if (s.pts >= goal * 0.25) return 'Nice start. Keep going to hit the monthly goal.';
+  return `You're on your way. ${remaining} pts to the monthly goal.`;
+}
+
+function impactWaterEq(liters) {
+  if (liters === 0) return 'Track water-saving challenges to grow this number.';
+  const showers = Math.round(liters / 65); // ~65L per 5-min shower
+  return `Roughly ${showers.toLocaleString()} five-minute shower${showers === 1 ? '' : 's'} worth of water.`;
+}
+function impactCo2Eq(kg) {
+  if (kg === 0) return 'Track air or food challenges to grow this number.';
+  const miles = Math.round(kg / 0.4); // ~0.4 kg CO2 per mile driven
+  return `About ${miles.toLocaleString()} mile${miles === 1 ? '' : 's'} of driving avoided.`;
+}
+
+/* =========================================================
+   Toast
+   ========================================================= */
+let toastTimer = null;
+function showToast(title, desc) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-desc').textContent = desc;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 4000);
+}
+
+/* =========================================================
+   State mutations
+   ========================================================= */
+function toggleComplete(id) {
+  const wasUnlocked = new Set(state.unlocked);
+  if (state.done[id]) {
+    delete state.done[id];
+  } else {
+    state.done[id] = { completedAt: new Date().toISOString() };
+    bumpStreak();
+  }
+  recheckAchievements(wasUnlocked);
+  saveState();
+  renderAll();
+}
+
+function bumpStreak() {
+  const today = todayKey();
+  if (state.streak.lastDate === today) return;
+  if (state.streak.lastDate) {
+    const yesterday = ymd(new Date(Date.now() - 86400000));
+    state.streak.count = (state.streak.lastDate === yesterday) ? state.streak.count + 1 : 1;
+  } else {
+    state.streak.count = 1;
+  }
+  state.streak.lastDate = today;
+}
+
+function decayStreakIfNeeded() {
+  if (!state.streak.lastDate) return;
+  const today = todayKey();
+  const yesterday = ymd(new Date(Date.now() - 86400000));
+  if (state.streak.lastDate !== today && state.streak.lastDate !== yesterday) {
+    state.streak.count = 0; // missed a day
+  }
+}
+
+function recheckAchievements(prevUnlocked) {
+  const c = calcStats();
+  achievements.forEach(a => {
+    if (a.prog(c) >= 1 && !state.unlocked.includes(a.id)) {
+      state.unlocked.push(a.id);
+      if (!prevUnlocked.has(a.id)) showToast('Badge unlocked: ' + a.title, a.desc);
+    }
+  });
+}
+
+/* =========================================================
+   Onboarding & settings
+   ========================================================= */
+function maybeShowOnboarding() {
+  if (!state.profile.name) {
+    document.getElementById('onboarding-modal').classList.add('show');
+  }
+}
+function completeOnboarding() {
+  const name = (document.getElementById('ob-name').value || '').trim();
+  const goalRaw = parseInt(document.getElementById('ob-goal').value, 10);
+  const goal = isNaN(goalRaw) ? 1000 : Math.max(100, Math.min(5000, goalRaw));
+  if (!name) {
+    document.getElementById('ob-name').focus();
+    return;
+  }
+  state.profile.name = name;
+  state.profile.goal = goal;
+  state.profile.joinedDate = new Date().toISOString();
+  saveState();
+  document.getElementById('onboarding-modal').classList.remove('show');
+  renderAll();
+}
+
+function openSettings() {
+  document.getElementById('set-name').value = state.profile.name || '';
+  document.getElementById('set-goal').value = state.profile.goal || 1000;
+  const joined = state.profile.joinedDate
+    ? new Date(state.profile.joinedDate).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+    : '—';
+  document.getElementById('set-meta').textContent = 'Member since ' + joined;
+  document.getElementById('settings-modal').classList.add('show');
+}
+function closeSettings() {
+  document.getElementById('settings-modal').classList.remove('show');
+}
+function saveSettings() {
+  const name = (document.getElementById('set-name').value || '').trim();
+  const goalRaw = parseInt(document.getElementById('set-goal').value, 10);
+  if (name) state.profile.name = name;
+  if (!isNaN(goalRaw)) state.profile.goal = Math.max(100, Math.min(5000, goalRaw));
+  saveState();
+  closeSettings();
+  renderAll();
+}
+function confirmReset() {
+  if (confirm('This will delete your name, all completed challenges, badges, and streak. Continue?')) {
+    clearState();
+    state = defaultState();
+    expanded.clear();
+    closeSettings();
+    document.getElementById('onboarding-modal').classList.add('show');
+    document.getElementById('ob-name').value = '';
+    document.getElementById('ob-goal').value = '1000';
+    renderAll();
+  }
+}
+
+/* =========================================================
+   Tab + filter switching
+   ========================================================= */
+function switchTab(name, btn) {
+  activeTab = name;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => {
+    p.classList.toggle('hidden', p.dataset.panel !== name);
+  });
+  // Scroll to top on tab change
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function setCatFilter(cat, btn) {
+  catFilter = cat;
+  document.querySelectorAll('[data-fcat]').forEach(b => b.classList.toggle('active', b.dataset.fcat === cat));
+  renderChallenges();
+}
+function setDiffFilter(d, btn) {
+  diffFilter = d;
+  document.querySelectorAll('[data-fdiff]').forEach(b => b.classList.toggle('active', b.dataset.fdiff === d));
+  renderChallenges();
+}
+function toggleExpand(id) {
+  if (expanded.has(id)) expanded.delete(id); else expanded.add(id);
+  renderChallenges();
+  // also re-render featured if applicable
+  renderFeatured();
+}
+
+/* =========================================================
+   Render: header + level pill
+   ========================================================= */
+function renderHeader() {
+  const s = calcStats();
+  const lvl = getLevel(s.pts);
+  document.getElementById('level-num').textContent = lvl.idx + 1;
+  document.getElementById('level-name').textContent = lvl.name;
+  document.getElementById('level-pill-icon').innerHTML = levelSvgs[lvl.idx];
+}
+
+/* =========================================================
+   Render: home
+   ========================================================= */
+function renderHome() {
+  const s = calcStats();
+
+  // Greeting
+  const name = state.profile.name || 'there';
+  document.getElementById('home-greeting').textContent = `${greeting()}, ${name}.`;
+
+  // Streak
+  const streakEl = document.getElementById('streak-num');
+  const streakLbl = document.getElementById('streak-label');
+  if (s.streak === 0) {
+    streakEl.textContent = '0 day streak';
+    streakLbl.textContent = 'Complete a challenge today to start';
+  } else {
+    streakEl.textContent = s.streak + ' day' + (s.streak === 1 ? '' : 's') + ' in a row';
+    streakLbl.textContent = state.streak.lastDate === todayKey()
+      ? "You've shown up today. Keep it going tomorrow."
+      : "Complete one challenge today to extend your streak.";
+  }
+
+  // Featured
+  renderFeatured();
+
+  // Stats
+  document.getElementById('stat-pts').textContent = s.pts.toLocaleString();
+  document.getElementById('stat-done').textContent = s.doneCount + '/' + challenges.length;
+  document.getElementById('stat-water').textContent = s.water.toLocaleString();
+  document.getElementById('stat-co2').textContent = s.co2.toFixed(1);
+
+  // Goal
+  const goal = state.profile.goal;
+  const pct = Math.min(100, Math.round((s.pts / goal) * 100));
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('goal-pts').textContent = s.pts.toLocaleString() + ' / ' + goal.toLocaleString() + ' pts';
+  document.getElementById('encourage').textContent = encourage(s);
+
+  // Activity feed (last 5)
+  const feed = document.getElementById('activity-feed');
+  const recent = Object.entries(state.done)
+    .map(([id, info]) => ({ challenge: challenges.find(c => c.id == id), at: info.completedAt }))
+    .filter(x => x.challenge)
+    .sort((a, b) => new Date(b.at) - new Date(a.at))
+    .slice(0, 5);
+  if (recent.length === 0) {
+    feed.innerHTML = `<div class="empty-state"><i class="ti ti-clock-2" aria-hidden="true"></i>Your completed challenges will appear here.</div>`;
+  } else {
+    feed.innerHTML = recent.map(r => `
+      <div class="activity-item">
+        <div class="activity-icon"><i class="ti ${cats[r.challenge.cat].icon}" aria-hidden="true"></i></div>
+        <div class="activity-text">
+          <div class="activity-title">${r.challenge.title}</div>
+          <div class="activity-meta">${cats[r.challenge.cat].label} · ${relativeTime(r.at)}</div>
+        </div>
+        <div class="activity-pts">+${r.challenge.pts}</div>
+      </div>
+    `).join('');
+  }
+}
+
+function renderFeatured() {
+  const today = todaysChallenge();
+  const cat = cats[today.cat];
+  const isDone = !!state.done[today.id];
+  const diff = diffMap[today.difficulty];
+  document.getElementById('featured-body').innerHTML = `
+    <h3>${today.title}</h3>
+    <div class="featured-desc">${today.short}</div>
+    <div style="display:flex; align-items:center; gap:8px; margin-bottom:14px; flex-wrap:wrap;">
+      <span class="badge" style="background:${cat.bg}; color:${cat.text};">${cat.label}</span>
+      <span class="badge ${diff.class}">${diff.label}</span>
+      <span style="font-size:12px; color:var(--text-secondary);">+${today.pts} pts</span>
+    </div>
+    <button class="btn ${isDone ? '' : 'primary'}" onclick="toggleComplete(${today.id})">
+      <i class="ti ${isDone ? 'ti-check' : 'ti-circle-plus'}" style="font-size:16px; vertical-align:-3px; margin-right:4px;" aria-hidden="true"></i>
+      ${isDone ? 'Completed' : 'Mark as done'}
+    </button>
+  `;
+}
+
+/* =========================================================
+   Render: challenges
+   ========================================================= */
+function renderChallenges() {
+  const list = document.getElementById('challenge-list');
+  const items = challenges.filter(c =>
+    (catFilter === 'all' || c.cat === catFilter) &&
+    (diffFilter === 'all' || c.difficulty === diffFilter)
+  );
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-state"><i class="ti ti-mood-empty" aria-hidden="true"></i>No challenges match those filters yet.</div>`;
+    return;
+  }
+  list.innerHTML = items.map(c => challengeCardHtml(c)).join('');
+}
+
+function challengeCardHtml(c) {
+  const cat = cats[c.cat];
+  const diff = diffMap[c.difficulty];
+  const isDone = !!state.done[c.id];
+  const isExpanded = expanded.has(c.id);
+  const impacts = [];
+  if (c.water > 0) impacts.push('Saves ~' + c.water.toLocaleString() + 'L water');
+  if (c.co2 > 0)   impacts.push('Cuts ~' + c.co2 + ' kg CO₂');
+  return `<div class="challenge ${isDone ? 'done' : ''} ${isExpanded ? 'expanded' : ''}">
+    <div class="challenge-head">
+      <div style="flex:1; min-width:0;">
+        <div class="challenge-meta">
+          <span class="badge" style="background:${cat.bg}; color:${cat.text};">${cat.label}</span>
+          <span class="badge ${diff.class}">${diff.label}</span>
+        </div>
+        <div class="challenge-title ${isDone ? 'crossed' : ''}">${c.title}</div>
+        <div class="challenge-desc">${c.short}</div>
+        ${impacts.length ? `<div class="challenge-impacts">${impacts.map(i => `<span><i class="ti ti-circle-check" aria-hidden="true"></i>${i}</span>`).join('')}</div>` : ''}
+        <button class="expand-btn" onclick="toggleExpand(${c.id})">
+          ${isExpanded ? 'Hide details' : 'Show how to do it'}
+          <i class="ti ti-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="challenge-aside">
+        <div class="challenge-points">+${c.pts} pts</div>
+        <button class="mark-btn ${isDone ? 'done' : ''}" onclick="toggleComplete(${c.id})">
+          ${isDone ? 'Completed' : 'Mark done'}
+        </button>
+      </div>
+    </div>
+    <div class="challenge-details">
+      <div class="detail-section">
+        <div class="detail-h">Why it matters</div>
+        <div class="detail-text">${c.detail}</div>
+      </div>
+      <div class="detail-section">
+        <div class="detail-h">How to do it</div>
+        <ol class="step-list">${c.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+      </div>
+      <div class="detail-section">
+        <div class="detail-h">Tips</div>
+        <ul class="tip-list">${c.tips.map(t => `<li>${t}</li>`).join('')}</ul>
+      </div>
+      <div class="detail-section">
+        <div class="detail-h">The science</div>
+        <div class="detail-text">${c.science}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================
+   Render: progress
+   ========================================================= */
+function renderProgress() {
+  const s = calcStats();
+  const lvl = getLevel(s.pts);
+  const lpct = levelBarPct(s.pts, lvl);
+
+  // Ring (circumference 2πr = 2π·42 ≈ 263.89)
+  const C = 263.89;
+  const ring = document.getElementById('ring-progress');
+  ring.style.strokeDashoffset = String(C - (lpct / 100) * C);
+
+  document.getElementById('ring-icon').innerHTML = levelSvgs[lvl.idx];
+  document.getElementById('ring-level-name').textContent = lvl.name + ' · Level ' + (lvl.idx + 1);
+  document.getElementById('ring-level-desc').textContent = lvl.next
+    ? `${(lvl.next.min - s.pts).toLocaleString()} pts to ${lvl.next.name}`
+    : 'You\'ve reached the highest tier.';
+  document.getElementById('ring-rail').style.width = lpct + '%';
+
+  // Impact translations
+  document.getElementById('impact-water').textContent = s.water.toLocaleString();
+  document.getElementById('impact-water-eq').textContent = impactWaterEq(s.water);
+  document.getElementById('impact-co2').textContent = s.co2.toFixed(1);
+  document.getElementById('impact-co2-eq').textContent = impactCo2Eq(s.co2);
+
+  // 7-day chart
+  document.getElementById('chart-host').innerHTML = activityChartSvg();
+
+  // Achievements (sorted: unlocked first, then by progress descending)
+  const enriched = achievements.map(a => ({ ...a, p: a.prog(s), unlocked: state.unlocked.includes(a.id) }));
+  enriched.sort((a, b) => {
+    if (a.unlocked !== b.unlocked) return b.unlocked - a.unlocked;
+    return b.p - a.p;
+  });
+  document.getElementById('achv-grid').innerHTML = enriched.map(a => `
+    <div class="achv ${a.unlocked ? 'unlocked' : 'locked'}">
+      <div class="achv-icon"><i class="ti ${a.icon}" aria-hidden="true"></i></div>
+      <div class="achv-title">${a.title}</div>
+      <div class="achv-desc">${a.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('badge-count').textContent = state.unlocked.length;
+  document.getElementById('badge-total').textContent = achievements.length;
+
+  // Category mastery
+  const totals = {};
+  challenges.forEach(c => totals[c.cat] = (totals[c.cat] || 0) + 1);
+  document.getElementById('cat-mastery').innerHTML = Object.keys(cats).map(k => {
+    const total = totals[k] || 0;
+    const cur = s.byCat[k] || 0;
+    const cpct = total ? Math.round((cur / total) * 100) : 0;
+    return `<div class="cat-row">
+      <span class="badge" style="background:${cats[k].bg}; color:${cats[k].text}; min-width:100px; text-align:center;">${cats[k].label}</span>
+      <div class="cat-track"><div class="cat-fill" style="width:${cpct}%; background:${cats[k].text};"></div></div>
+      <span class="cat-num">${cur}/${total}</span>
+    </div>`;
+  }).join('');
+}
+
+function activityChartSvg() {
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(Date.now() - i * 86400000);
+    const key = ymd(d);
+    const count = Object.values(state.done).filter(c => c.completedAt.slice(0, 10) === key).length;
+    const label = d.toLocaleDateString('en-US', { weekday: 'short' });
+    days.push({ key, count, label });
+  }
+  const max = Math.max(1, ...days.map(d => d.count));
+  const W = 660, H = 160;
+  const padX = 16, padTop = 26, padBottom = 28;
+  const chartW = W - padX * 2;
+  const barW = chartW / 7 * 0.62;
+  const slot = chartW / 7;
+  const barsH = H - padTop - padBottom;
+
+  const bars = days.map((d, i) => {
+    const cx = padX + slot * i + slot / 2;
+    const x = cx - barW / 2;
+    const h = (d.count / max) * barsH;
+    const y = H - padBottom - h;
+    return `
+      <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(2, h)}" rx="4" fill="${d.count > 0 ? 'var(--green)' : 'var(--bg-elevated)'}"/>
+      <text x="${cx}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--text-tertiary)" font-family="${getComputedStyle(document.body).fontFamily}">${d.label}</text>
+      ${d.count > 0 ? `<text x="${cx}" y="${y - 6}" text-anchor="middle" font-size="11" font-weight="500" fill="var(--text-secondary)" font-family="${getComputedStyle(document.body).fontFamily}">${d.count}</text>` : ''}
+    `;
+  }).join('');
+
+  return `<svg class="chart-svg" viewBox="0 0 ${W} ${H}">${bars}</svg>`;
+}
+
+/* =========================================================
+   Master render
+   ========================================================= */
+function renderAll() {
+  renderHeader();
+  renderHome();
+  renderChallenges();
+  renderProgress();
+}
+
+/* =========================================================
+   Init
+   ========================================================= */
+decayStreakIfNeeded();
+saveState();
+renderAll();
+maybeShowOnboarding();
+
+// Close modals on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', e => {
+    if (e.target === m && m.id === 'settings-modal') closeSettings();
+  });
+});
+// Submit onboarding on Enter
+document.getElementById('ob-name').addEventListener('keydown', e => {
+  if (e.key === 'Enter') completeOnboarding();
+});
+document.getElementById('ob-goal').addEventListener('keydown', e => {
+  if (e.key === 'Enter') completeOnboarding();
+});
+</script>
+
+</body>
+</html>
